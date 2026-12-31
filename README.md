@@ -1,50 +1,22 @@
-# MonthWise Splitter – SaaS Edition
+# MonthWise Splitter
 
-A web application that processes large text/chat files, splits them into month-wise segments, and returns a downloadable ZIP. Designed with a premium drag-and-drop UI and production-ready backend.
+A web app that takes a large chat export or text file, splits it by month and returns the parts as a ZIP.
 
----
+## How it works
 
-## 🚀 Features
-- Drag & drop file upload
-- Processes large TXT files efficiently
-- Automatically generates month-wise text files
-- Returns results as a ZIP
-- Premium UI with responsive design
+Upload a `.txt` file by dragging it onto the page. Lines that begin with a date in `MM/DD/YY` format are grouped by month, and lines without a date stay with the message above them.
 
----
+## Tech stack
 
-## 🛠️ Tech Stack
-- **Backend:** Python, FastAPI
-- **Frontend:** HTML, CSS, JavaScript
-- **Deployment:** Render / Cloud
-- **File Processing:** ZIP & filesystem automation
+Python, FastAPI, HTML, CSS, JavaScript, Docker
 
----
+## Run it locally
 
-## 🌐 Live Demo
-[Access the live application](https://your-render-app.onrender.com/)
+```bash
+git clone https://github.com/AeonNC/mothwise-splitter.git
+cd mothwise-splitter
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
----
-
-## 📂 Usage
-1. Open the live URL
-2. Drag & drop your TXT file
-3. Click "Upload & Process"
-4. Download the month-wise ZIP output
-
----
-
-## 💡 Optional Enhancements
-- User login and upload history
-- Analytics dashboard
-- Multi-file support
-- Cloud storage integration
-
----
-
-## ⚡ Impact
-This project demonstrates:
-- Full-stack development
-- Cloud deployment
-- UX/UI design
-- Automation for real-world text data processing
+Then open http://localhost:8000.
