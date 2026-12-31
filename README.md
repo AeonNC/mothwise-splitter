@@ -4,7 +4,11 @@ A web app that takes a large chat export or text file, splits it by month and re
 
 ## How it works
 
-Upload a `.txt` file by dragging it onto the page. Lines that begin with a date in `MM/DD/YY` format are grouped by month, and lines without a date stay with the message above them.
+Upload a `.txt` file by dragging it onto the page. Lines that start with a date are grouped by month, and lines without a date stay with the message above them.
+
+- Reads day-first and month-first dates with 2 or 4 digit years, including `[bracketed]` timestamps. The order is detected from the file, and day-first is assumed when every date is ambiguous.
+- Lines before the first date, or after an impossible date, are saved in `skipped_lines.txt`.
+- Uploads are limited to 50 MB and deleted after the download is sent.
 
 ## Tech stack
 
@@ -20,3 +24,5 @@ uvicorn main:app --reload
 ```
 
 Then open http://localhost:8000.
+
+Run the tests with `pip install pytest httpx` and then `pytest`.
